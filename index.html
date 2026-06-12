@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProScore Dashboard Direction — Internal Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --proscore-primary: #008076;
+    --proscore-accent: #0dbfb5;
+    --proscore-deep: #003d38;
+    --ink: #0f1419;
+    --ink-soft: #3a4750;
+    --ink-mute: #6b7a85;
+    --line: #e5e7eb;
+    --line-soft: #f0f2f4;
+    --paper: #fafaf7;
+    --white: #ffffff;
+    --warn: #b45309;
+    --bg-grain: #f5f4ef;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.025) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 56px 96px;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+
+  .header-left .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--proscore-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--proscore-primary);
+  }
+
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 144;
+    margin-bottom: 14px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--proscore-primary);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+  }
+
+  .header-meta strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ============ BLUF ============ */
+  .bluf {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--proscore-primary);
+    padding: 28px 32px;
+    margin-bottom: 64px;
+    position: relative;
+  }
+
+  .bluf-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--proscore-primary);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .bluf-body {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    margin-bottom: 72px;
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+    align-items: baseline;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.1em;
+    padding-top: 8px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+
+  .section-lede {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+
+  .section-body {
+    padding-left: 104px;
+  }
+
+  /* ============ USER REALITY GRID ============ */
+  .reality-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .reality-col {
+    padding: 28px 32px;
+  }
+
+  .reality-col:first-child {
+    border-right: 1px solid var(--line);
+    background: #fdf6f3;
+  }
+
+  .reality-col .col-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .reality-col:first-child .col-label {
+    color: #b45309;
+  }
+
+  .reality-col:last-child .col-label {
+    color: var(--proscore-primary);
+  }
+
+  .col-headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.35;
+    margin-bottom: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .reality-col:first-child .col-headline {
+    text-decoration: line-through;
+    text-decoration-color: #b45309;
+    text-decoration-thickness: 1px;
+    color: var(--ink-soft);
+  }
+
+  .col-detail {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .col-detail strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .attribution {
+    margin-top: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ============ CONVERGENCE TABLE ============ */
+  .convergence-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid var(--line);
+    margin-top: 8px;
+  }
+
+  .convergence-table th {
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--line-soft);
+  }
+
+  .convergence-table td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 14px;
+  }
+
+  .convergence-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .conv-category {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .conv-bar-cell {
+    width: 280px;
+    padding-right: 32px;
+  }
+
+  .conv-bar {
+    height: 6px;
+    background: var(--line-soft);
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conv-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: var(--proscore-primary);
+  }
+
+  .conv-bar-fill.muted {
+    background: var(--ink-mute);
+  }
+
+  .conv-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    width: 100px;
+    text-align: right;
+  }
+
+  /* ============ COLOR DISTRIBUTION ============ */
+  .color-dist {
+    margin-top: 8px;
+  }
+
+  .color-bar-track {
+    display: flex;
+    height: 56px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .color-seg {
+    display: flex;
+    align-items: end;
+    justify-content: flex-start;
+    padding: 8px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    position: relative;
+  }
+
+  .color-seg.light { background: #fafafa; color: var(--ink-soft); border-right: 1px solid var(--line); }
+  .color-seg.dark { background: #1f2937; color: rgba(255,255,255,0.8); }
+  .color-seg.blue { background: #2563eb; color: white; }
+  .color-seg.green { background: #10b981; color: white; }
+  .color-seg.red { background: #ef4444; color: white; }
+  .color-seg.yellow { background: #f59e0b; color: white; }
+  .color-seg.purple { background: #8b5cf6; color: white; }
+
+  .color-legend {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 32px;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .legend-label {
+    flex: 1;
+    color: var(--ink-soft);
+  }
+
+  .legend-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+
+  /* ============ PLATFORMS ============ */
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .platform {
+    background: var(--white);
+    padding: 24px 28px;
+  }
+
+  .platform-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .platform-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--proscore-primary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .platform-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ============ TAKEAWAYS ============ */
+  .takeaways {
+    background: var(--ink);
+    color: white;
+    padding: 48px 56px;
+    margin: 0 -56px;
+    position: relative;
+  }
+
+  .takeaways .section-num,
+  .takeaways .section-lede {
+    color: rgba(255,255,255,0.55);
+  }
+
+  .takeaways h2 {
+    color: white;
+  }
+
+  .takeaways .section-body {
+    padding-left: 0;
+  }
+
+  .takeaway-list {
+    list-style: none;
+    counter-reset: take;
+    margin-top: 24px;
+  }
+
+  .takeaway-list li {
+    counter-increment: take;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .takeaway-list li:last-child {
+    border-bottom: none;
+  }
+
+  .takeaway-list li::before {
+    content: counter(take, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--proscore-accent);
+    letter-spacing: 0.1em;
+    padding-top: 6px;
+  }
+
+  .takeaway-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .takeaway-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.55;
+  }
+
+  /* ============ POSITIONING ============ */
+  .positioning {
+    margin-top: 64px;
+    text-align: center;
+    padding: 56px 32px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    position: relative;
+  }
+
+  .positioning::before, .positioning::after {
+    content: '"';
+    position: absolute;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 120px;
+    color: var(--proscore-accent);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .positioning::before {
+    top: 24px;
+    left: 32px;
+  }
+
+  .positioning::after {
+    bottom: -20px;
+    right: 32px;
+  }
+
+  .positioning-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--proscore-primary);
+    margin-bottom: 20px;
+  }
+
+  .positioning-quote {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 28px;
+    line-height: 1.3;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    max-width: 720px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  .positioning-quote strong {
+    font-style: normal;
+    color: var(--proscore-primary);
+    font-weight: 500;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.03em;
+  }
+
+  .footer-right {
+    text-align: right;
+  }
+
+  .footer strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 32px 24px; }
+    .header { grid-template-columns: 1fr; }
+    .header-meta { text-align: left; }
+    h1 { font-size: 32px; }
+    .section-head { grid-template-columns: 1fr; gap: 8px; }
+    .section-body { padding-left: 0; }
+    .reality-grid, .platforms { grid-template-columns: 1fr; }
+    .reality-col:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+    .takeaways { margin: 0 -24px; padding: 32px 24px; }
+    .color-legend { grid-template-columns: 1fr; }
+    .footer { grid-template-columns: 1fr; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="eyebrow">Internal Reference · Dashboard Direction</div>
+      <h1>The interface should feel <em>familiar</em>. The intelligence behind it shouldn't.</h1>
+      <p class="subtitle">A working document for internal alignment on the Client Portal dashboard redesign, target delivery June 15, 2026.</p>
+    </div>
+    <div class="header-meta">
+      <div><strong>Owner</strong> Jac Martin</div>
+      <div><strong>For</strong> Liz, Marty, Team</div>
+      <div><strong>Date</strong> May 15, 2026</div>
+      <div><strong>Status</strong> Direction Set</div>
+    </div>
+  </header>
+
+  <!-- BLUF -->
+  <div class="bluf">
+    <div class="bluf-label">Bottom Line Up Front</div>
+    <p class="bluf-body">Ron has set the direction. The Client Portal dashboard moves off the dark, brand-colored treatment and onto the industry-standard look used by Salesforce, Oracle, Workday, Procore, and Trimble. This is correct. Our users are office-based payroll and project managers who already live inside these platforms, and the convergence data shows enterprise dashboards are now 75 to 88 percent structurally identical. Differentiation moves to the intelligence layer.</p>
+  </div>
+
+  <!-- SECTION 1: USER REALITY -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <h2>Who actually uses the Client Portal</h2>
+        <p class="section-lede">Correcting a working assumption that would have pulled the design in the wrong direction.</p>
+      </div>
+    </div>
+
+    <div class="section-body">
+      <div class="reality-grid">
+        <div class="reality-col">
+          <div class="col-label">What we assumed</div>
+          <div class="col-headline">Exhausted subcontractors on smartphones, on noisy outdoor job sites.</div>
+          <p class="col-detail">This framing would have pulled us toward mobile-first design, big touch targets, simplified information density, and low-attention contexts. It fits a sliver of the Subcontractor Portal use case, not the Client Portal.</p>
+        </div>
+        <div class="reality-col">
+          <div class="col-label">What is actually true</div>
+          <div class="col-headline">Office-based payroll managers, project managers, apprentice managers, and admins. Desk workers, 9 to 5.</div>
+          <p class="col-detail">These are the people <strong>paying for ProScore and carrying the compliance risk</strong>. They are power users of Salesforce, Oracle, Workday, and Procore. They spend their workday inside dashboards. They expect enterprise-standard density, drill-downs, and KPI cards.</p>
+          <div class="attribution">Source · Liz Steel, Dir. of Customer Success</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CONVERGENCE -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <h2>Enterprise dashboards have converged</h2>
+        <p class="section-lede">Across nine major platforms, structural similarity sits between 78 and 95 percent. Brand feel is the only category that diverges meaningfully.</p>
+      </div>
+    </div>
+
+    <div class="section-body">
+      <table class="convergence-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Similarity across platforms</th>
+            <th class="conv-value">Range</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="conv-category">KPI card usage</td>
+            <td class="conv-bar-cell"><div class="conv-bar"><div class="conv-bar-fill" style="width: 95%"></div></div></td>
+            <td class="conv-value">85–95%</td>
+          </tr>
+          <tr>
+            <td class="conv-category">Layout structure</td>
+            <td class="conv-bar-cell"><div class="conv-bar"><div class="conv-bar-fill" style="width: 92%"></div></div></td>
+            <td class="conv-value">80–92%</td>
+          </tr>
+          <tr>
+            <td class="conv-category">Executive reporting layouts</td>
+            <td class="conv-bar-cell"><div class="conv-bar"><div class="conv-bar-fill" style="width: 90%"></div></div></td>
+            <td class="conv-value">80–90%</td>
+          </tr>
+          <tr>
+            <td class="conv-category">Chart &amp; visualization types</td>
+            <td class="conv-bar-cell"><div class="conv-bar"><div class="conv-bar-fill" style="width: 88%"></div></div></td>
+            <td class="conv-value">78–88%</td>
+          </tr>
+          <tr>
+            <td class="conv-category">Color logic &amp; semantic indicators</td>
+            <td class="conv-bar-cell"><div class="conv-bar"><div class="conv-bar-fill" style="width: 82%"></div></div></td>
+            <td class="conv-value">70–82%</td>
+          </tr>
+          <tr>
+            <td class="conv-category">Navigation models</td>
+            <td class="conv-bar-cell"><div class="conv-bar"><div class="conv-bar-fill" style="width: 75%"></div></div></td>
+            <td class="conv-value">55–75%</td>
+          </tr>
+          <tr>
+            <td class="conv-category">Brand feel / identity</td>
+            <td class="conv-bar-cell"><div class="conv-bar"><div class="conv-bar-fill muted" style="width: 50%"></div></div></td>
+            <td class="conv-value">30–50%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COLOR DISTRIBUTION -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <h2>The enterprise color budget</h2>
+        <p class="section-lede">What roughly 100 percent of dashboard pixels look like across Salesforce, Oracle, Workday, Procore, Trimble, Microsoft, IBM, AWS, and SAP.</p>
+      </div>
+    </div>
+
+    <div class="section-body">
+      <div class="color-dist">
+        <div class="color-bar-track">
+          <div class="color-seg light" style="flex: 53">White / light gray</div>
+          <div class="color-seg dark" style="flex: 22">Text</div>
+          <div class="color-seg blue" style="flex: 16">Blue</div>
+          <div class="color-seg purple" style="flex: 7">Other</div>
+          <div class="color-seg green" style="flex: 4">Green</div>
+          <div class="color-seg red" style="flex: 4">Red</div>
+          <div class="color-seg yellow" style="flex: 4">Yellow</div>
+        </div>
+        <div class="color-legend">
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: #fafafa"></div>
+            <div class="legend-label">White &amp; light gray surfaces</div>
+            <div class="legend-value">48–58%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: #1f2937"></div>
+            <div class="legend-label">Dark gray &amp; black text</div>
+            <div class="legend-value">20–25%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: #2563eb"></div>
+            <div class="legend-label">Blue accent</div>
+            <div class="legend-value">12–20%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: #8b5cf6"></div>
+            <div class="legend-label">Purple, teal, secondary</div>
+            <div class="legend-value">5–10%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: #10b981"></div>
+            <div class="legend-label">Green (success)</div>
+            <div class="legend-value">3–6%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: #ef4444"></div>
+            <div class="legend-label">Red (risk, error)</div>
+            <div class="legend-value">3–6%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: #f59e0b"></div>
+            <div class="legend-label">Yellow / orange (warning)</div>
+            <div class="legend-value">3–5%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background: var(--proscore-primary)"></div>
+            <div class="legend-label">ProScore teal — chrome only, not data</div>
+            <div class="legend-value">&lt;5%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PLATFORMS -->
+  <section>
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div>
+        <h2>The platforms our users already live in</h2>
+        <p class="section-lede">Trimble is the primary visual reference Ron has set. The others are corroborating evidence that the pattern is universal.</p>
+      </div>
+    </div>
+
+    <div class="section-body">
+      <div class="platforms">
+        <div class="platform">
+          <div class="platform-tag">Primary reference</div>
+          <div class="platform-name">Trimble</div>
+          <p class="platform-desc">Field-centric operational dashboards integrating telemetry, construction workflows, and infrastructure analytics. Marty's data feeds connect here. Use as the visual model.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-tag">Direct comp</div>
+          <div class="platform-name">Procore</div>
+          <p class="platform-desc">Construction-specific dashboards emphasizing budget tracking, manpower, field operations, safety, and project execution visibility. Closest competitor in pattern language.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-tag">Pattern source</div>
+          <div class="platform-name">Salesforce</div>
+          <p class="platform-desc">Highly customizable CRM and analytics dashboards emphasizing KPI cards, forecasting, pipeline visualization, and embedded AI insights.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-tag">Pattern source</div>
+          <div class="platform-name">Workday</div>
+          <p class="platform-desc">Structured HR, payroll, and enterprise planning dashboards with clean, white-space-heavy executive layouts. Closest to where our payroll users have built habits.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-tag">Pattern source</div>
+          <div class="platform-name">Oracle</div>
+          <p class="platform-desc">Financial and operational reporting dashboards with configurable themes, enterprise analytics, and executive reporting focus. Primavera P6 referenced by Ron.</p>
+        </div>
+        <div class="platform">
+          <div class="platform-tag">Pattern source</div>
+          <div class="platform-name">Microsoft Power BI</div>
+          <p class="platform-desc">Card-based layouts, tiles, and interactive drill-down analytics. Heavily influences what enterprise users expect a dashboard to feel like in 2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TAKEAWAYS (dark band) -->
+  <section class="takeaways">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <div>
+        <h2>What this means for our build</h2>
+        <p class="section-lede">Five operating principles for the June 15 dashboard.</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <ol class="takeaway-list">
+        <li>
+          <div>
+            <div class="takeaway-title">Mirror, don't invent.</div>
+            <p class="takeaway-body">Enterprise dashboards have spent close to a billion dollars converging on a common visual operating model. Our users expect that model. Variation between major platforms is roughly 10 percent. Stay inside that band.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="takeaway-title">White is the canvas. Brand is the chrome.</div>
+            <p class="takeaway-body">ProScore teal lives in navigation, headers, and primary actions. It does not live in charts, data cells, or KPI cards. Semantic color (green, red, yellow) carries meaning. Brand color carries identity. They do not mix.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="takeaway-title">Design for the desk, not the field.</div>
+            <p class="takeaway-body">Our Client Portal users sit at desks for ten hours a day. Information density, drill-down workflows, dense tables, and dual-monitor layouts are correct here. Mobile-first thinking belongs to the Subcontractor Portal, not this dashboard.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="takeaway-title">The moat is the data, not the chrome.</div>
+            <p class="takeaway-body">Prevailing wage validation, JtoA ratio monitoring, tax-credit exposure, audit-readiness scoring. This is what differentiates ProScore. The dashboard's job is to surface that intelligence cleanly, not to look unique.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="takeaway-title">Defensible against pushback.</div>
+            <p class="takeaway-body">If anyone internal pushes back with "this looks like everyone else," that is the point. The convergence data and Liz's user reality both back this direction. The risk is not looking generic. The risk is looking unfamiliar to the people who pay us.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- POSITIONING -->
+  <div class="positioning">
+    <div class="positioning-label">Working positioning statement</div>
+    <p class="positioning-quote">The interface may feel familiar. The <strong>intelligence layer behind it</strong> is proprietary.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div><strong>Working document</strong></div>
+      <div>Not for external distribution</div>
+      <div>Direction confirmed by Ron Nickelson, May 15, 2026</div>
+    </div>
+    <div class="footer-right">
+      <div><strong>Next deliverables</strong></div>
+      <div>Current vs. proposed state doc</div>
+      <div>Above-the-fold mockup (pending widget list)</div>
+      <div>Timeline &amp; cadence for Ron</div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
